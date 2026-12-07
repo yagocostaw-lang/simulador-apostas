@@ -3,225 +3,150 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simulador Completo + Admin</title>
+  <meta name="theme-color" content="#10251e">
+  <title>Clube dos Bichos — jogos de pontos</title>
   <style>
-    body { font-family: Arial, sans-serif; padding: 15px; background: #121212; color: #fff; max-width: 500px; margin: auto; }
-    .header { background: #1e1e1e; padding: 15px; border-radius: 8px; margin-bottom: 15px; text-align: center; border: 1px solid #333; }
-    .tabs { display: flex; gap: 6px; margin-bottom: 15px; }
-    .tab-btn { flex: 1; padding: 10px 5px; background: #2c2c2c; color: #fff; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px; }
-    .tab-btn.active { background: #00c853; color: #000; }
-    .card { background: #1e1e1e; padding: 18px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #2a2a2a; }
-    input, select { padding: 10px; width: 100%; box-sizing: border-box; margin: 6px 0 12px 0; border-radius: 4px; border: 1px solid #444; background: #2a2a2a; color: #fff; font-size: 15px; }
-    button.action { background: #00c853; color: #000; border: none; padding: 12px; font-weight: bold; border-radius: 6px; width: 100%; margin-top: 5px; font-size: 15px; cursor: pointer; }
-    button.danger { background: #d50000; color: #fff; }
-    
-    /* Roleta & Slots */
-    .center-box { text-align: center; }
-    .visor { font-size: 40px; font-weight: bold; width: 90px; height: 90px; line-height: 90px; margin: 12px auto; border-radius: 50%; background: #333; border: 4px solid #fff; }
-    .slots-visor { font-size: 42px; letter-spacing: 10px; background: #111; padding: 15px; border-radius: 8px; border: 2px solid #ffd600; margin: 12px 0; }
-    .cores { display: flex; gap: 6px; margin: 10px 0; }
-    .btn-cor { flex: 1; padding: 12px 4px; border: none; border-radius: 6px; font-weight: bold; color: #fff; cursor: pointer; font-size: 13px; }
-    .vermelho { background: #d50000; }
-    .preto { background: #212121; border: 1px solid #555; }
-    .verde { background: #00c853; color: #000; }
-    .selecionado { outline: 3px solid #ffd600; }
-    .hidden { display: none; }
-    #status { text-align: center; font-weight: bold; margin: 12px 0; min-height: 22px; color: #ffd600; }
-    label { font-size: 13px; color: #bbb; display: block; text-align: left; }
-    .badge { background: #ffd600; color: #000; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+    :root { color-scheme: dark; --bg:#102018; --panel:#1b3025; --green:#77e69a; --gold:#ffd166; --muted:#b8c9bd; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:20px; font-family:system-ui,Arial,sans-serif; color:#f6fff8; background:radial-gradient(ellipse at top,#234431,var(--bg) 65%); }
+    main { max-width:760px; margin:auto; }
+    header,.game { background:rgba(27,48,37,.96); border:1px solid #385440; border-radius:18px; padding:20px; margin-bottom:16px; box-shadow:0 12px 30px #0003; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    h1 { font-size:clamp(1.5rem,5vw,2.1rem); margin:0 0 5px; }
+    h2 { margin:0 0 8px; }
+    p { color:var(--muted); line-height:1.5; }
+    .balance { color:var(--gold); font-size:1.25rem; font-weight:800; white-space:nowrap; }
+    .notice { border-left:4px solid var(--gold); padding:10px 12px; background:#ffffff0b; border-radius:8px; font-size:.92rem; }
+    .animal { font-size:3.3rem; text-align:center; margin:4px 0; }
+    .meter { height:18px; background:#0d1912; border-radius:20px; overflow:hidden; border:1px solid #54705a; }
+    .meter-fill { width:0%; height:100%; background:linear-gradient(90deg,#67d78b,#ffd166); transition:width .25s ease; }
+    .meter-label { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin:8px 0; }
+    button { border:0; border-radius:10px; padding:12px 16px; font:inherit; font-weight:750; cursor:pointer; color:#102018; background:var(--green); }
+    button:hover { filter:brightness(1.08); }
+    button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+    button:disabled { opacity:.55; cursor:not-allowed; }
+    .secondary { background:#d8e6db; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .choices { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:14px 0; }
+    .choice { font-size:2rem; min-width:70px; }
+    .track { height:18px; background:#0d1912; border-radius:16px; position:relative; margin:20px 4px; }
+    .finish { position:absolute; right:8%; top:-13px; font-size:1.5rem; }
+    .racer { position:absolute; top:-14px; left:0; font-size:1.5rem; transition:left .25s ease; }
+    #status { min-height:28px; color:var(--gold); font-weight:700; }
+    footer { text-align:center; color:var(--muted); font-size:.85rem; padding:6px; }
+    @media (max-width:480px) { body { padding:12px; } header,.game { padding:16px; } }
   </style>
 </head>
 <body>
+<main>
+  <header>
+    <div><h1>🌿 Clube dos Bichos</h1><div>Jogos rápidos e desafios divertidos</div></div>
+    <div class="balance">Pontos: <span id="saldo">0</span></div>
+  </header>
 
-  <div class="header">
-    <div>Saldo Disponível</div>
-    <div style="font-size: 28px; color: #00c853; font-weight: bold;"><span id="saldo">1000</span> pts</div>
-  </div>
+  <p class="notice"><strong>Protótipo de entretenimento:</strong> os pontos são fictícios e ficam somente neste navegador. Não há apostas, depósitos, saques ou prêmios em dinheiro.</p>
+  <p id="status" role="status" aria-live="polite"></p>
 
-  <div class="tabs">
-    <button class="tab-btn active" onclick="mudarAba('esportes', this)">⚽ Esportes</button>
-    <button class="tab-btn" onclick="mudarAba('cassino', this)">🎰 Cassino</button>
-    <button class="tab-btn" onclick="mudarAba('admin', this)">⚙️ Admin</button>
-  </div>
+  <section class="game" aria-labelledby="capy-title">
+    <h2 id="capy-title">🐹 A jornada da capivara</h2>
+    <p>Ajude a capivara a juntar energia. Quando a barra chegar ao limite, ela encontra um bônus de pontos e a jornada recomeça!</p>
+    <div class="animal" aria-hidden="true">🦫</div>
+    <div class="meter-label"><span>Energia da jornada</span><strong><span id="energia-texto">0</span>/100</strong></div>
+    <div class="meter" role="progressbar" aria-label="Energia da capivara" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="meter-fill" id="energia-barra"></div></div>
+    <div class="actions" style="margin-top:14px"><button id="capy-btn" onclick="avancarCapivara()">Ajudar a capivara +25</button></div>
+  </section>
 
-  <p id="status"></p>
+  <section class="game" aria-labelledby="coruja-title">
+    <h2 id="coruja-title">🦉 Desafio da coruja</h2>
+    <p>Teste sua atenção: encontre o símbolo indicado entre as opções. Cada acerto rende pontos fictícios.</p>
+    <p style="text-align:center;font-size:1.1rem">Encontre: <strong id="alvo">❔</strong></p>
+    <div class="choices" id="opcoes" aria-label="Opções do desafio"></div>
+    <button class="secondary" onclick="novoDesafioCoruja()">Novo desafio</button>
+  </section>
 
-  <!-- ABA ESPORTES -->
-  <div id="aba-esportes" class="card">
-    <h3 id="titulo-jogo">Flamengo vs Vasco</h3>
-    <p>Odd Vitória Time 1: <strong id="display-odd">1.85</strong></p>
-    <input type="number" id="valor-esporte" placeholder="Valor em pontos" value="100">
-    <button class="action" onclick="apostarEsporte()">Apostar na Vitória</button>
-  </div>
+  <section class="game" aria-labelledby="tartaruga-title">
+    <h2 id="tartaruga-title">🐢 Corrida da tartaruga</h2>
+    <p>Toque no botão para avançar. Ao cruzar a linha de chegada, você ganha um bônus de participação.</p>
+    <div class="track" aria-label="Pista da corrida"><span class="racer" id="tartaruga">🐢</span><span class="finish" aria-hidden="true">🏁</span></div>
+    <div class="meter-label"><span>Progresso</span><strong id="corrida-texto">0%</strong></div>
+    <div class="actions"><button id="corrida-btn" onclick="avancarTartaruga()">Avançar tartaruga</button><button class="secondary" onclick="reiniciarCorrida()">Recomeçar corrida</button></div>
+  </section>
 
-  <!-- ABA CASSINO -->
-  <div id="aba-cassino" class="hidden">
-    <!-- JOGO 1: ROLETA -->
-    <div class="card center-box">
-      <h3>Roleta Double</h3>
-      <div id="visor-roleta" class="visor">?</div>
-      <input type="number" id="valor-roleta" placeholder="Valor da aposta" value="50">
-      <div class="cores">
-        <button class="btn-cor vermelho" onclick="selecionarCor('vermelho', this)">Vermelho (2x)</button>
-        <button class="btn-cor preto" onclick="selecionarCor('preto', this)">Preto (2x)</button>
-        <button class="btn-cor verde" onclick="selecionarCor('verde', this)">Verde (14x)</button>
-      </div>
-      <button class="action" onclick="girarRoleta()">Girar Roleta</button>
-    </div>
-
-    <!-- JOGO 2: CAÇA-NÍQUEL -->
-    <div class="card center-box">
-      <h3>Caça-Níquel (3 iguais = 5x)</h3>
-      <div id="visor-slot" class="slots-visor">🍒 🍋 💎</div>
-      <input type="number" id="valor-slot" placeholder="Valor da aposta" value="50">
-      <button class="action" onclick="girarSlot()">Puxar Alavanca</button>
-    </div>
-  </div>
-
-  <!-- ABA ADMINISTRADOR -->
-  <div id="aba-admin" class="hidden">
-    <!-- TELA DE LOGIN ADMIN -->
-    <div id="admin-login" class="card center-box">
-      <h3>Acesso Restrito</h3>
-      <p style="font-size: 13px; color: #aaa;">Digite a senha de administrador (padrão: 1234)</p>
-      <input type="password" id="senha-admin" placeholder="Senha">
-      <button class="action" onclick="entrarAdmin()">Entrar no Painel</button>
-    </div>
-
-    <!-- PAINEL DE CONTROLE ADMIN -->
-    <div id="admin-painel" class="hidden">
-      <div class="card">
-        <h3>💰 Gerenciar Saldo</h3>
-        <label>Definir novo saldo (pontos):</label>
-        <input type="number" id="admin-saldo">
-        <button class="action" onclick="salvarSaldoAdmin()">Atualizar Saldo</button>
-      </div>
-
-      <div class="card">
-        <h3>⚽ Editar Jogo Esportivo</h3>
-        <label>Nome da Partida:</label>
-        <input type="text" id="admin-jogo">
-        <label>Multiplicador (Odd):</label>
-        <input type="number" step="0.05" id="admin-odd">
-        <button class="action" onclick="salvarJogoAdmin()">Salvar Alterações do Jogo</button>
-      </div>
-
-      <div class="card">
-        <h3>🎲 Controle da Roleta <span class="badge">TESTE</span></h3>
-        <label>Forçar próximo resultado da roleta:</label>
-        <select id="admin-forcar-cor">
-          <option value="aleatorio">Aleatório (Normal)</option>
-          <option value="vermelho">Forçar Vermelho</option>
-          <option value="preto">Forçar Preto</option>
-          <option value="verde">Forçar Verde (0)</option>
-        </select>
-        <button class="action" onclick="salvarConfigRoleta()">Aplicar Regra</button>
-      </div>
-
-      <div class="card">
-        <h3>📊 Histórico de Apostas (Sessão)</h3>
-        <ul id="lista-historico" style="font-size: 13px; padding-left: 18px; color: #ccc;">
-          <li>Nenhuma aposta registrada ainda.</li>
-        </ul>
-        <button class="action danger" onclick="resetarTudo()">Resetar Sistema de Fábrica</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // Carrega dados salvos no navegador ou usa o padrão
-    let dados = JSON.parse(localStorage.getItem('simulador_dados')) || {
-      saldo: 1000,
-      jogo: 'Flamengo vs Vasco',
-      odd: 1.85,
-      forcarRoleta: 'aleatorio',
-      historico: []
+  <footer>Clube dos Bichos • demonstração com pontos virtuais</footer>
+</main>
+<script>
+  const CHAVE = 'clube_bichos_demo_v1';
+  const estadoInicial = { pontos: 1000, energia: 0, corrida: 0 };
+  let estado;
+  try {
+    const salvo = JSON.parse(localStorage.getItem(CHAVE) || 'null');
+    estado = {
+      pontos: Number.isFinite(salvo?.pontos) && salvo.pontos >= 0 ? salvo.pontos : estadoInicial.pontos,
+      energia: Number.isFinite(salvo?.energia) ? Math.min(99, Math.max(0, salvo.energia)) : 0,
+      corrida: Number.isFinite(salvo?.corrida) ? Math.min(100, Math.max(0, salvo.corrida)) : 0
     };
+  } catch { estado = { ...estadoInicial }; }
 
-    let corEscolhida = null;
-    let girando = false;
+  function salvar() {
+    try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch { /* O jogo continua funcionando sem armazenamento. */ }
+    atualizarTela();
+  }
+  function atualizarTela() {
+    document.getElementById('saldo').textContent = estado.pontos.toLocaleString('pt-BR');
+    document.getElementById('energia-texto').textContent = estado.energia;
+    document.getElementById('energia-barra').style.width = estado.energia + '%';
+    document.querySelector('.meter[role="progressbar"]').setAttribute('aria-valuenow', estado.energia);
+    document.getElementById('corrida-texto').textContent = estado.corrida + '%';
+    document.getElementById('tartaruga').style.left = `calc(${Math.min(90, estado.corrida * .9)}% - 8px)`;
+    document.getElementById('corrida-btn').disabled = estado.corrida >= 100;
+  }
+  function avisar(texto) { document.getElementById('status').textContent = texto; }
+  function avancarCapivara() {
+    estado.energia += 25;
+    if (estado.energia >= 100) {
+      estado.energia = 0;
+      estado.pontos += 100;
+      avisar('A capivara chegou ao limite e encontrou um bônus de 100 pontos! A jornada recomeçou.');
+    } else avisar(`Boa! A energia da capivara está em ${estado.energia}%.`);
+    salvar();
+  }
 
-    function salvarDados() {
-      localStorage.setItem('simulador_dados', JSON.stringify(dados));
-      atualizarTela();
-    }
-
-    function atualizarTela() {
-      document.getElementById('saldo').innerText = dados.saldo;
-      document.getElementById('titulo-jogo').innerText = dados.jogo;
-      document.getElementById('display-odd').innerText = dados.odd.toFixed(2);
-      
-      // Atualiza campos do admin
-      document.getElementById('admin-saldo').value = dados.saldo;
-      document.getElementById('admin-jogo').value = dados.jogo;
-      document.getElementById('admin-odd').value = dados.odd;
-      document.getElementById('admin-forcar-cor').value = dados.forcarRoleta;
-
-      // Atualiza histórico
-      const lista = document.getElementById('lista-historico');
-      if (dados.historico.length > 0) {
-        lista.innerHTML = dados.historico.slice(-10).reverse().map(item => `<li>${item}</li>`).join('');
-      }
-    }
-
-    function registrarHistorico(texto) {
-      const hora = new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
-      dados.historico.push(`[${hora}] ${texto}`);
-      salvarDados();
-    }
-
-    function mudarAba(aba, btn) {
-      ['esportes', 'cassino', 'admin'].forEach(id => {
-        document.getElementById('aba-' + id).classList.add('hidden');
+  const simbolos = ['🍓', '🌼', '🍀', '🐟', '⭐'];
+  let alvoCoruja = '';
+  function novoDesafioCoruja() {
+    alvoCoruja = simbolos[Math.floor(Math.random() * simbolos.length)];
+    document.getElementById('alvo').textContent = alvoCoruja;
+    const outras = simbolos.filter(item => item !== alvoCoruja).sort(() => Math.random() - .5).slice(0, 2);
+    const opcoes = [alvoCoruja, ...outras].sort(() => Math.random() - .5);
+    const area = document.getElementById('opcoes');
+    area.replaceChildren(...opcoes.map(simbolo => {
+      const botao = document.createElement('button');
+      botao.className = 'choice'; botao.type = 'button'; botao.textContent = simbolo;
+      botao.setAttribute('aria-label', `Escolher ${simbolo}`);
+      botao.addEventListener('click', () => {
+        if (!alvoCoruja) return;
+        if (simbolo === alvoCoruja) { estado.pontos += 25; avisar('Acertou! Você ganhou 25 pontos fictícios.'); }
+        else avisar('Quase! Inicie um novo desafio e tente outra vez.');
+        alvoCoruja = '';
+        document.getElementById('alvo').textContent = '❔';
+        salvar();
       });
-      document.getElementById('aba-' + aba).classList.remove('hidden');
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('status').innerText = '';
-    }
+      return botao;
+    }));
+    avisar('Atenção, jogador: encontre o símbolo certo!');
+  }
 
-    // --- ESPORTES ---
-    function apostarEsporte() {
-      const valor = Number(document.getElementById('valor-esporte').value);
-      if (valor <= 0 || valor > dados.saldo) return alert('Saldo insuficiente ou valor inválido!');
-      dados.saldo -= valor;
-      const retorno = (valor * dados.odd).toFixed(0);
-      document.getElementById('status').innerText = `Aposta feita! Retorno potencial: ${retorno} pts.`;
-      registrarHistorico(`Esporte (${dados.jogo}): -${valor} pts`);
-    }
+  function avancarTartaruga() {
+    if (estado.corrida >= 100) return;
+    estado.corrida = Math.min(100, estado.corrida + 20);
+    if (estado.corrida === 100) { estado.pontos += 50; avisar('A tartaruga cruzou a chegada! Bônus de 50 pontos fictícios.'); }
+    else avisar(`A tartaruga avançou: ${estado.corrida}%.`);
+    salvar();
+  }
+  function reiniciarCorrida() { estado.corrida = 0; avisar('A corrida começou de novo. Boa sorte!'); salvar(); }
 
-    // --- CASSINO: ROLETA ---
-    function selecionarCor(cor, btn) {
-      if (girando) return;
-      corEscolhida = cor;
-      document.querySelectorAll('.btn-cor').forEach(b => b.classList.remove('selecionado'));
-      btn.classList.add('selecionado');
-    }
-
-    function girarRoleta() {
-      if (girando) return;
-      const valor = Number(document.getElementById('valor-roleta').value);
-      if (!corEscolhida) return alert('Selecione uma cor antes de girar!');
-      if (valor <= 0 || valor > dados.saldo) return alert('Saldo insuficiente!');
-
-      girando = true;
-      dados.saldo -= valor;
-      salvarDados();
-      document.getElementById('status').innerText = 'Girando roleta...';
-
-      const visor = document.getElementById('visor-roleta');
-      let giros = 0;
-
-      const intervalo = setInterval(() => {
-        const numTemp = Math.floor(Math.random() * 15);
-        visor.innerText = numTemp;
-        visor.style.background = numTemp === 0 ? '#00c853' : (numTemp % 2 === 0 ? '#212121' : '#d50000');
-        giros++;
-
-        if (giros > 18) {
-          clearInterval(intervalo);
-          finalizarRoleta(valor);
-        }
-      }, 75);
-    }
-
+  atualizarTela();
+  novoDesafioCoruja();
+</script>
+</body>
+</html>

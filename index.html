@@ -3,35 +3,225 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simulador de Apostas</title>
+  <title>Simulador Completo + Admin</title>
   <style>
-    body { font-family: Arial, sans-serif; padding: 20px; background: #121212; color: #fff; }
-    .card { background: #1e1e1e; padding: 20px; border-radius: 8px; margin-bottom: 15px; }
-    button { background: #00c853; color: #000; border: none; padding: 12px 18px; font-weight: bold; border-radius: 4px; width: 100%; margin-top: 10px; }
-    input { padding: 10px; width: 100%; box-sizing: border-box; margin-top: 5px; }
+    body { font-family: Arial, sans-serif; padding: 15px; background: #121212; color: #fff; max-width: 500px; margin: auto; }
+    .header { background: #1e1e1e; padding: 15px; border-radius: 8px; margin-bottom: 15px; text-align: center; border: 1px solid #333; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 15px; }
+    .tab-btn { flex: 1; padding: 10px 5px; background: #2c2c2c; color: #fff; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px; }
+    .tab-btn.active { background: #00c853; color: #000; }
+    .card { background: #1e1e1e; padding: 18px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #2a2a2a; }
+    input, select { padding: 10px; width: 100%; box-sizing: border-box; margin: 6px 0 12px 0; border-radius: 4px; border: 1px solid #444; background: #2a2a2a; color: #fff; font-size: 15px; }
+    button.action { background: #00c853; color: #000; border: none; padding: 12px; font-weight: bold; border-radius: 6px; width: 100%; margin-top: 5px; font-size: 15px; cursor: pointer; }
+    button.danger { background: #d50000; color: #fff; }
+    
+    /* Roleta & Slots */
+    .center-box { text-align: center; }
+    .visor { font-size: 40px; font-weight: bold; width: 90px; height: 90px; line-height: 90px; margin: 12px auto; border-radius: 50%; background: #333; border: 4px solid #fff; }
+    .slots-visor { font-size: 42px; letter-spacing: 10px; background: #111; padding: 15px; border-radius: 8px; border: 2px solid #ffd600; margin: 12px 0; }
+    .cores { display: flex; gap: 6px; margin: 10px 0; }
+    .btn-cor { flex: 1; padding: 12px 4px; border: none; border-radius: 6px; font-weight: bold; color: #fff; cursor: pointer; font-size: 13px; }
+    .vermelho { background: #d50000; }
+    .preto { background: #212121; border: 1px solid #555; }
+    .verde { background: #00c853; color: #000; }
+    .selecionado { outline: 3px solid #ffd600; }
+    .hidden { display: none; }
+    #status { text-align: center; font-weight: bold; margin: 12px 0; min-height: 22px; color: #ffd600; }
+    label { font-size: 13px; color: #bbb; display: block; text-align: left; }
+    .badge { background: #ffd600; color: #000; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: bold; }
   </style>
 </head>
 <body>
-  <h2>Simulador (Pontos Fictícios)</h2>
-  <div class="card">Saldo: <strong id="saldo">1000</strong> pts</div>
-  
-  <div class="card">
-    <p><strong>Flamengo vs Vasco</strong></p>
-    <p>Odd Vitória Flamengo: <strong>1.85</strong></p>
-    <input type="number" id="valor" placeholder="Pontos" value="100">
-    <button onclick="apostar(1.85)">Apostar</button>
+
+  <div class="header">
+    <div>Saldo Disponível</div>
+    <div style="font-size: 28px; color: #00c853; font-weight: bold;"><span id="saldo">1000</span> pts</div>
   </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="mudarAba('esportes', this)">⚽ Esportes</button>
+    <button class="tab-btn" onclick="mudarAba('cassino', this)">🎰 Cassino</button>
+    <button class="tab-btn" onclick="mudarAba('admin', this)">⚙️ Admin</button>
+  </div>
+
   <p id="status"></p>
 
+  <!-- ABA ESPORTES -->
+  <div id="aba-esportes" class="card">
+    <h3 id="titulo-jogo">Flamengo vs Vasco</h3>
+    <p>Odd Vitória Time 1: <strong id="display-odd">1.85</strong></p>
+    <input type="number" id="valor-esporte" placeholder="Valor em pontos" value="100">
+    <button class="action" onclick="apostarEsporte()">Apostar na Vitória</button>
+  </div>
+
+  <!-- ABA CASSINO -->
+  <div id="aba-cassino" class="hidden">
+    <!-- JOGO 1: ROLETA -->
+    <div class="card center-box">
+      <h3>Roleta Double</h3>
+      <div id="visor-roleta" class="visor">?</div>
+      <input type="number" id="valor-roleta" placeholder="Valor da aposta" value="50">
+      <div class="cores">
+        <button class="btn-cor vermelho" onclick="selecionarCor('vermelho', this)">Vermelho (2x)</button>
+        <button class="btn-cor preto" onclick="selecionarCor('preto', this)">Preto (2x)</button>
+        <button class="btn-cor verde" onclick="selecionarCor('verde', this)">Verde (14x)</button>
+      </div>
+      <button class="action" onclick="girarRoleta()">Girar Roleta</button>
+    </div>
+
+    <!-- JOGO 2: CAÇA-NÍQUEL -->
+    <div class="card center-box">
+      <h3>Caça-Níquel (3 iguais = 5x)</h3>
+      <div id="visor-slot" class="slots-visor">🍒 🍋 💎</div>
+      <input type="number" id="valor-slot" placeholder="Valor da aposta" value="50">
+      <button class="action" onclick="girarSlot()">Puxar Alavanca</button>
+    </div>
+  </div>
+
+  <!-- ABA ADMINISTRADOR -->
+  <div id="aba-admin" class="hidden">
+    <!-- TELA DE LOGIN ADMIN -->
+    <div id="admin-login" class="card center-box">
+      <h3>Acesso Restrito</h3>
+      <p style="font-size: 13px; color: #aaa;">Digite a senha de administrador (padrão: 1234)</p>
+      <input type="password" id="senha-admin" placeholder="Senha">
+      <button class="action" onclick="entrarAdmin()">Entrar no Painel</button>
+    </div>
+
+    <!-- PAINEL DE CONTROLE ADMIN -->
+    <div id="admin-painel" class="hidden">
+      <div class="card">
+        <h3>💰 Gerenciar Saldo</h3>
+        <label>Definir novo saldo (pontos):</label>
+        <input type="number" id="admin-saldo">
+        <button class="action" onclick="salvarSaldoAdmin()">Atualizar Saldo</button>
+      </div>
+
+      <div class="card">
+        <h3>⚽ Editar Jogo Esportivo</h3>
+        <label>Nome da Partida:</label>
+        <input type="text" id="admin-jogo">
+        <label>Multiplicador (Odd):</label>
+        <input type="number" step="0.05" id="admin-odd">
+        <button class="action" onclick="salvarJogoAdmin()">Salvar Alterações do Jogo</button>
+      </div>
+
+      <div class="card">
+        <h3>🎲 Controle da Roleta <span class="badge">TESTE</span></h3>
+        <label>Forçar próximo resultado da roleta:</label>
+        <select id="admin-forcar-cor">
+          <option value="aleatorio">Aleatório (Normal)</option>
+          <option value="vermelho">Forçar Vermelho</option>
+          <option value="preto">Forçar Preto</option>
+          <option value="verde">Forçar Verde (0)</option>
+        </select>
+        <button class="action" onclick="salvarConfigRoleta()">Aplicar Regra</button>
+      </div>
+
+      <div class="card">
+        <h3>📊 Histórico de Apostas (Sessão)</h3>
+        <ul id="lista-historico" style="font-size: 13px; padding-left: 18px; color: #ccc;">
+          <li>Nenhuma aposta registrada ainda.</li>
+        </ul>
+        <button class="action danger" onclick="resetarTudo()">Resetar Sistema de Fábrica</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    let saldo = 1000;
-    function apostar(odd) {
-      const valor = Number(document.getElementById('valor').value);
-      if (valor <= 0 || valor > saldo) return alert('Saldo inválido!');
-      saldo -= valor;
-      document.getElementById('saldo').innerText = saldo;
-      document.getElementById('status').innerText = `Aposta registrada! Retorno potencial: ${(valor * odd).toFixed(2)} pts.`;
+    // Carrega dados salvos no navegador ou usa o padrão
+    let dados = JSON.parse(localStorage.getItem('simulador_dados')) || {
+      saldo: 1000,
+      jogo: 'Flamengo vs Vasco',
+      odd: 1.85,
+      forcarRoleta: 'aleatorio',
+      historico: []
+    };
+
+    let corEscolhida = null;
+    let girando = false;
+
+    function salvarDados() {
+      localStorage.setItem('simulador_dados', JSON.stringify(dados));
+      atualizarTela();
     }
-  </script>
-</body>
-</html>
+
+    function atualizarTela() {
+      document.getElementById('saldo').innerText = dados.saldo;
+      document.getElementById('titulo-jogo').innerText = dados.jogo;
+      document.getElementById('display-odd').innerText = dados.odd.toFixed(2);
+      
+      // Atualiza campos do admin
+      document.getElementById('admin-saldo').value = dados.saldo;
+      document.getElementById('admin-jogo').value = dados.jogo;
+      document.getElementById('admin-odd').value = dados.odd;
+      document.getElementById('admin-forcar-cor').value = dados.forcarRoleta;
+
+      // Atualiza histórico
+      const lista = document.getElementById('lista-historico');
+      if (dados.historico.length > 0) {
+        lista.innerHTML = dados.historico.slice(-10).reverse().map(item => `<li>${item}</li>`).join('');
+      }
+    }
+
+    function registrarHistorico(texto) {
+      const hora = new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+      dados.historico.push(`[${hora}] ${texto}`);
+      salvarDados();
+    }
+
+    function mudarAba(aba, btn) {
+      ['esportes', 'cassino', 'admin'].forEach(id => {
+        document.getElementById('aba-' + id).classList.add('hidden');
+      });
+      document.getElementById('aba-' + aba).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('status').innerText = '';
+    }
+
+    // --- ESPORTES ---
+    function apostarEsporte() {
+      const valor = Number(document.getElementById('valor-esporte').value);
+      if (valor <= 0 || valor > dados.saldo) return alert('Saldo insuficiente ou valor inválido!');
+      dados.saldo -= valor;
+      const retorno = (valor * dados.odd).toFixed(0);
+      document.getElementById('status').innerText = `Aposta feita! Retorno potencial: ${retorno} pts.`;
+      registrarHistorico(`Esporte (${dados.jogo}): -${valor} pts`);
+    }
+
+    // --- CASSINO: ROLETA ---
+    function selecionarCor(cor, btn) {
+      if (girando) return;
+      corEscolhida = cor;
+      document.querySelectorAll('.btn-cor').forEach(b => b.classList.remove('selecionado'));
+      btn.classList.add('selecionado');
+    }
+
+    function girarRoleta() {
+      if (girando) return;
+      const valor = Number(document.getElementById('valor-roleta').value);
+      if (!corEscolhida) return alert('Selecione uma cor antes de girar!');
+      if (valor <= 0 || valor > dados.saldo) return alert('Saldo insuficiente!');
+
+      girando = true;
+      dados.saldo -= valor;
+      salvarDados();
+      document.getElementById('status').innerText = 'Girando roleta...';
+
+      const visor = document.getElementById('visor-roleta');
+      let giros = 0;
+
+      const intervalo = setInterval(() => {
+        const numTemp = Math.floor(Math.random() * 15);
+        visor.innerText = numTemp;
+        visor.style.background = numTemp === 0 ? '#00c853' : (numTemp % 2 === 0 ? '#212121' : '#d50000');
+        giros++;
+
+        if (giros > 18) {
+          clearInterval(intervalo);
+          finalizarRoleta(valor);
+        }
+      }, 75);
+    }
+

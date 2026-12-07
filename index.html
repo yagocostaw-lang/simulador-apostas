@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Apostas</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #121212; color: #fff; }
+    .card { background: #1e1e1e; padding: 20px; border-radius: 8px; margin-bottom: 15px; }
+    button { background: #00c853; color: #000; border: none; padding: 12px 18px; font-weight: bold; border-radius: 4px; width: 100%; margin-top: 10px; }
+    input { padding: 10px; width: 100%; box-sizing: border-box; margin-top: 5px; }
+  </style>
+</head>
+<body>
+  <h2>Simulador (Pontos Fictícios)</h2>
+  <div class="card">Saldo: <strong id="saldo">1000</strong> pts</div>
+  
+  <div class="card">
+    <p><strong>Flamengo vs Vasco</strong></p>
+    <p>Odd Vitória Flamengo: <strong>1.85</strong></p>
+    <input type="number" id="valor" placeholder="Pontos" value="100">
+    <button onclick="apostar(1.85)">Apostar</button>
+  </div>
+  <p id="status"></p>
+
+  <script>
+    let saldo = 1000;
+    function apostar(odd) {
+      const valor = Number(document.getElementById('valor').value);
+      if (valor <= 0 || valor > saldo) return alert('Saldo inválido!');
+      saldo -= valor;
+      document.getElementById('saldo').innerText = saldo;
+      document.getElementById('status').innerText = `Aposta registrada! Retorno potencial: ${(valor * odd).toFixed(2)} pts.`;
+    }
+  </script>
+</body>
+</html>

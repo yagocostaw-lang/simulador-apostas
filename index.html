@@ -94,6 +94,7 @@
     .game:nth-child(4) { background:linear-gradient(140deg,#ff7d9d,#ff720f 65%,#b9421a); }
     .game:nth-child(5) { background:linear-gradient(140deg,#8a54ff,#ff5ab2 55%,#ffb32d); }
     .game:nth-child(6) { background:linear-gradient(140deg,#ffe677,#f5ab26 60%,#ffcc42); color:#fff; }
+    .game:nth-child(7) { background:linear-gradient(140deg,#ffda55,#e9482d 56%,#7c111c); }
     .bottom-nav { position:fixed; z-index:5; bottom:0; left:0; right:0; display:flex; justify-content:center; padding:10px 12px max(12px, env(safe-area-inset-bottom)); border-top:1px solid #d5e8fb; background:rgba(235,247,255,.94); backdrop-filter:blur(12px); }
     .nav-inner { width:min(600px,100%); display:flex; justify-content:space-around; }
     .nav-item { border:0; background:none; color:#63758a; font-size:12px; font-weight:700; }
@@ -144,7 +145,7 @@
     <header class="topbar">
       <button class="menu-button" aria-label="Abrir menu" onclick="notify('Esta é uma demonstração.')">☰</button>
       <div class="brand" aria-label="Play Demo">PLAY<span>DEMO</span></div>
-      <div class="balance-chip" aria-live="polite">Saldo demo: <span id="balance">R$ 1.000,00</span></div>
+      <div class="balance-chip" aria-live="polite">Saldo demo: <span id="balance">R$ 500,00</span></div>
       <button class="chat-button" aria-label="Ajuda" onclick="notify('Demonstração local: nenhum atendimento ou conta real.')">💬</button>
     </header>
 
@@ -159,7 +160,7 @@
     </aside>
 
     <section class="section" aria-labelledby="hot-heading">
-      <div class="section-head"><span class="section-icon" aria-hidden="true">🔥</span><h2 id="hot-heading">Em destaque</h2><small>6 jogos</small></div>
+      <div class="section-head"><span class="section-icon" aria-hidden="true">🔥</span><h2 id="hot-heading">Em destaque</h2><small>7 jogos</small></div>
       <div class="games" id="gameGrid">
         <button class="game" data-game="Festa dos Macacos" aria-label="Jogar Festa dos Macacos em demonstração"><span class="game-art" aria-hidden="true">🍄</span><span class="game-title">Festa dos Macacos</span><span class="game-sub">JOGO DEMO · SEM VALOR REAL</span><span class="favorite" role="button" aria-label="Favoritar" aria-pressed="false">♡</span></button>
         <button class="game" data-game="Tornado Radical" aria-label="Jogar Tornado Radical em demonstração"><span class="game-art" aria-hidden="true">🚙</span><span class="game-title">Tornado Radical</span><span class="game-sub">JOGO DEMO · SEM VALOR REAL</span><span class="favorite" role="button" aria-label="Favoritar" aria-pressed="false">♡</span></button>
@@ -167,6 +168,7 @@
         <button class="game" data-game="Coelho Dourado" aria-label="Jogar Coelho Dourado em demonstração"><span class="game-art" aria-hidden="true">🐰</span><span class="game-title">Coelho Dourado</span><span class="game-sub">JOGO DEMO · SEM VALOR REAL</span><span class="favorite" role="button" aria-label="Favoritar" aria-pressed="false">♡</span></button>
         <button class="game" data-game="Dragão da Fortuna" aria-label="Jogar Dragão da Fortuna em demonstração"><span class="game-art" aria-hidden="true">🐲</span><span class="game-title">Dragão da Fortuna</span><span class="game-sub">JOGO DEMO · SEM VALOR REAL</span><span class="favorite" role="button" aria-label="Favoritar" aria-pressed="false">♡</span></button>
         <button class="game" data-game="Festa das Cores" aria-label="Jogar Festa das Cores em demonstração"><span class="game-art" aria-hidden="true">🎊</span><span class="game-title">Festa das Cores</span><span class="game-sub">JOGO DEMO · SEM VALOR REAL</span><span class="favorite" role="button" aria-label="Favoritar" aria-pressed="false">♡</span></button>
+        <button class="game" data-game="Fortune Ox" aria-label="Jogar Fortune Ox em demonstração"><span class="game-art" aria-hidden="true">🐂</span><span class="game-title">Fortune Ox</span><span class="game-sub">JOGO DEMO · SEM VALOR REAL</span><span class="favorite" role="button" aria-label="Favoritar" aria-pressed="false">♡</span></button>
       </div>
     </section>
   </main>
@@ -201,7 +203,7 @@
     (() => {
       const MIN_BET = 0.40;
       const MAX_BET = 500;
-      let demoBalance = 1000;
+      let demoBalance = 500;
       let selectedGame = '';
       const modal = document.getElementById('gameModal');
       const stakeInput = document.getElementById('stake');

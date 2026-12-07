@@ -1,1 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e8f4ff">
+  <title>Play Demo — Simulador de apostas</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --blue: #1687e8;
+      --blue-dark: #0965bd;
+      --ink: #26364b;
+      --muted: #74849a;
+      --pale: #e8f4ff;
+      --line: #d7e8f8;
+      --white: #fff;
+      --shadow: 0 8px 24px rgba(38, 91, 145, .10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: linear-gradient(180deg, #dcedff 0, #f3f9ff 340px, #fff 100%);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .demo-ribbon {
+      padding: 8px 16px;
+      background: #fff3d4;
+      color: #76520a;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .02em;
+    }
+    .shell { max-width: 1120px; margin: 0 auto; padding: 0 22px 110px; }
+    .topbar { display: flex; align-items: center; gap: 16px; padding: 20px 0; }
+    .menu-button, .chat-button, .balance-chip {
+      border: 1px solid #b7daf7;
+      border-radius: 17px;
+      background: rgba(255,255,255,.62);
+      color: var(--blue-dark);
+      box-shadow: 0 3px 12px rgba(53, 121, 184, .07);
+    }
+    .menu-button { width: 48px; height: 46px; font-size: 23px; }
+    .brand { margin-right: auto; color: var(--blue-dark); font-size: 21px; font-weight: 950; letter-spacing: -.06em; }
+    .brand span { color: #f0a600; }
+    .balance-chip { padding: 11px 16px; font-weight: 800; white-space: nowrap; }
+    .chat-button { width: 46px; height: 46px; font-size: 22px; }
+    .welcome { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 8px 0 24px; }
+    .welcome h1 { margin: 0; font-size: clamp(22px, 4vw, 30px); }
+    .welcome p { margin: 5px 0 0; color: var(--muted); font-size: 14px; }
+    .pill { border-radius: 999px; padding: 9px 14px; background: #d7edff; color: var(--blue-dark); font-size: 13px; font-weight: 800; white-space: nowrap; }
+    .promo { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:30px; padding:18px 22px; border-radius:22px; color:white; background: linear-gradient(110deg, #1687e8, #67c8ff 65%, #b4e9ff); box-shadow: var(--shadow); }
+    .promo strong { display:block; font-size:19px; }
+    .promo p { margin:4px 0 0; font-size:13px; opacity:.92; }
+    .promo-icon { font-size:38px; }
+    .section { margin: 30px 0 38px; }
+    .section-head { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+    .section-icon { font-size:29px; }
+    .section-head h2 { margin:0; color:var(--blue-dark); font-size:21px; }
+    .section-head small { margin-left:auto; color:var(--muted); font-weight:700; }
+    .games { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px; }
+    .game {
+      position:relative;
+      display:flex;
+      min-height:250px;
+      overflow:hidden;
+      flex-direction:column;
+      justify-content:flex-end;
+      padding:18px;
+      border:0;
+      border-radius:22px;
+      color:white;
+      text-align:left;
+      isolation:isolate;
+      box-shadow: var(--shadow);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .game:hover { transform: translateY(-4px); box-shadow:0 14px 28px rgba(38,91,145,.19); }
+    .game::before { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(180deg, transparent 25%, rgba(12,19,49,.78)); }
+    .game-art { position:absolute; z-index:-2; inset:0; display:grid; place-items:center; font-size:clamp(72px, 12vw, 120px); }
+    .game-art::after { content:""; position:absolute; inset:0; opacity:.5; background:radial-gradient(circle at 50% 30%, rgba(255,255,255,.5), transparent 44%); }
+    .game-title { max-width:90%; font-size:clamp(17px, 2.4vw, 23px); line-height:1.04; font-weight:950; text-transform:uppercase; text-shadow:0 2px 6px rgba(0,0,0,.35); }
+    .game-sub { margin-top:7px; color:rgba(255,255,255,.86); font-size:12px; font-weight:700; }
+    .favorite { position:absolute; top:12px; right:12px; width:38px; height:38px; border:1px solid rgba(255,255,255,.6); border-radius:50%; background:rgba(24,34,55,.52); color:white; font-size:20px; }
+    .favorite.active { color:#ff7291; }
+    .game:nth-child(1) { background:linear-gradient(140deg,#5369ff,#541c9b 65%,#30214f); }
+    .game:nth-child(2) { background:linear-gradient(140deg,#20c5ff,#0757cc 62%,#122969); }
+    .game:nth-child(3) { background:linear-gradient(140deg,#ffdf57,#ff8e14 65%,#ee4f18); }
+    .game:nth-child(4) { background:linear-gradient(140deg,#ff7d9d,#ff720f 65%,#b9421a); }
+    .game:nth-child(5) { background:linear-gradient(140deg,#8a54ff,#ff5ab2 55%,#ffb32d); }
+    .game:nth-child(6) { background:linear-gradient(140deg,#ffe677,#f5ab26 60%,#ffcc42); color:#fff; }
+    .bottom-nav { position:fixed; z-index:5; bottom:0; left:0; right:0; display:flex; justify-content:center; padding:10px 12px max(12px, env(safe-area-inset-bottom)); border-top:1px solid #d5e8fb; background:rgba(235,247,255,.94); backdrop-filter:blur(12px); }
+    .nav-inner { width:min(600px,100%); display:flex; justify-content:space-around; }
+    .nav-item { border:0; background:none; color:#63758a; font-size:12px; font-weight:700; }
+    .nav-item span { display:block; margin-bottom:3px; font-size:23px; }
+    .nav-item.selected { color:var(--blue); }
+    .modal-backdrop { position:fixed; z-index:10; inset:0; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(15,35,60,.55); }
+    .modal-backdrop.open { display:flex; }
+    .modal { width:min(420px,100%); padding:22px; border-radius:24px; background:white; box-shadow:0 20px 70px rgba(0,0,0,.25); }
+    .modal-top { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+    .modal h2 { margin:0; font-size:21px; }
+    .modal p { color:var(--muted); font-size:14px; line-height:1.45; }
+    .close { border:0; background:#edf5fc; border-radius:50%; width:34px; height:34px; color:#50647a; font-size:20px; }
+    .field-label { display:block; margin:18px 0 7px; font-size:13px; font-weight:800; }
+    .stake-row { display:flex; align-items:center; border:1px solid #cfe1f2; border-radius:13px; overflow:hidden; }
+    .stake-row b { padding-left:13px; color:var(--muted); }
+    .stake-row input { width:100%; min-width:0; border:0; outline:0; padding:13px 10px; color:var(--ink); font-weight:800; }
+    .limits { display:flex; justify-content:space-between; color:var(--muted); font-size:11px; margin-top:6px; }
+    .quick-bets { display:flex; gap:8px; margin-top:12px; }
+    .quick-bets button { flex:1; padding:8px 4px; border:1px solid var(--line); border-radius:10px; background:#f4f9ff; color:var(--blue-dark); font-size:12px; font-weight:800; }
+    .play-button { width:100%; margin-top:18px; padding:13px; border:0; border-radius:13px; background:var(--blue); color:white; font-weight:900; }
+    .play-button:hover { background:var(--blue-dark); }
+    .result { min-height:24px; margin:12px 0 0 !important; color:var(--blue-dark) !important; font-weight:800; text-align:center; }
+    .toast { position:fixed; z-index:20; left:50%; bottom:94px; transform:translateX(-50%); display:none; max-width:calc(100% - 32px); padding:12px 18px; border-radius:14px; background:#25384d; color:#fff; font-size:13px; text-align:center; box-shadow:var(--shadow); }
+    .toast.show { display:block; }
+    @media (min-width:760px) { .games { grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; } .game { min-height:310px; } }
+    @media (max-width:520px) {
+      .shell { padding:0 14px 100px; }
+      .topbar { gap:9px; padding:15px 0; }
+      .brand { font-size:17px; }
+      .menu-button { width:40px; height:40px; }
+      .balance-chip { padding:10px 11px; font-size:13px; }
+      .chat-button { width:40px; height:40px; }
+      .welcome { align-items:flex-start; }
+      .pill { font-size:11px; padding:8px 10px; }
+      .promo { padding:15px; }
+      .games { gap:11px; }
+      .game { min-height:190px; padding:12px; border-radius:17px; }
+      .game-title { font-size:16px; }
+      .game-sub { font-size:10px; }
+      .favorite { width:32px; height:32px; top:8px; right:8px; font-size:17px; }
+    }
+    @media (max-width:360px) { .game { min-height:165px; } .brand { font-size:15px; } .balance-chip { font-size:12px; } }
+  </style>
+</head>
+<body>
+  <div class="demo-ribbon">MODO DEMONSTRAÇÃO · SEM DINHEIRO REAL · NÃO É POSSÍVEL DEPOSITAR OU SACAR</div>
+  <main class="shell">
+    <header class="topbar">
+      <button class="menu-button" aria-label="Abrir menu" onclick="notify('Esta é uma demonstração.')">☰</button>
+      <div class="brand" aria-label="Play Demo">PLAY<span>DEMO</span></div>
+      <div class="balance-chip" aria-live="polite">Saldo demo: <span id="balance">R$ 1.000,00</span></div>
+      <button class="chat-button" aria-label="Ajuda" onclick="notify('Demonstração local: nenhum atendimento ou conta real.')">💬</button>
+    </header>
 
+    <section class="welcome">
+      <div><h1>🎉 Jogos para se divertir</h1><p>Escolha um jogo e faça uma aposta simulada.</p></div>
+      <span class="pill">CONTA DEMO</span>
+    </section>
+
+    <aside class="promo">
+      <div><strong>Boas-vindas à Play Demo!</strong><p>Experimente a interface com créditos fictícios. Sem pagamentos.</p></div>
+      <span class="promo-icon" aria-hidden="true">🎁</span>
+    </aside>
+
+    <section class="section" aria-labelledby="hot-heading">
+      <div class="section-head"><span class="section-icon" aria-hidden="true">🔥</span><h2 id="hot-heading">Em destaque</h2><small>6 jogos</small></div>
+      <div class="games" id="gameGrid">
+        <button class="game" data-game="Festa dos Macacos" aria-label="Jogar Festa dos Macacos em demonstração"><span class="game-art" aria-hidden="true">🍄</span><span class="game-title">Festa dos Macacos</span><span class="game-sub">JOGO DEMO · SEM VALOR REAL</span><span class="favorite" role="button" aria-label="Favoritar" aria-pressed="false">♡</span></button>
+        <button class="game" data-game="Tornado Radical" aria-label="Jogar Tornado Radical em demonstração"><span class="game-art" aria-hidden="true">🚙</span><span class="game-title">Tornado Radical</span><span class="game-sub">JOGO DEMO · SEM VALOR REAL</span><span class="favorite" role="button" aria-label="Favoritar" aria-pressed="false">♡</span></button>
+        <button class="game" data-game="Tigre da Sorte" aria-label="Jogar Tigre da Sorte em demonstração"><span class="game-art" aria-hidden="true">🐯</span><span class="game-title">Tigre da Sorte</span><span class="game-sub">JOGO DEMO · SEM VALOR REAL</span><span class="favorite" role="button" aria-label="Favoritar" aria-pressed="false">♡</span></button>
+        <button class="game" data-game="Coelho Dourado" aria-label="Jogar Coelho Dourado em demonstração"><span class="game-art" aria-hidden="true">🐰</span><span class="game-title">Coelho Dourado</span><span class="game-sub">JOGO DEMO · SEM VALOR REAL</span><span class="favorite" role="button" aria-label="Favoritar" aria-pressed="false">♡</span></button>
+        <button class="game" data-game="Dragão da Fortuna" aria-label="Jogar Dragão da Fortuna em demonstração"><span class="game-art" aria-hidden="true">🐲</span><span class="game-title">Dragão da Fortuna</span><span class="game-sub">JOGO DEMO · SEM VALOR REAL</span><span class="favorite" role="button" aria-label="Favoritar" aria-pressed="false">♡</span></button>
+        <button class="game" data-game="Festa das Cores" aria-label="Jogar Festa das Cores em demonstração"><span class="game-art" aria-hidden="true">🎊</span><span class="game-title">Festa das Cores</span><span class="game-sub">JOGO DEMO · SEM VALOR REAL</span><span class="favorite" role="button" aria-label="Favoritar" aria-pressed="false">♡</span></button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <div class="nav-inner">
+      <button class="nav-item selected" onclick="notify('Você está no início da demonstração.')"><span>🏠</span>Início</button>
+      <button class="nav-item" onclick="notify('Promoções desativadas no modo demonstração.')"><span>🎁</span>Promoção</button>
+      <button class="nav-item" onclick="notify('Não existem comissões ou prêmios reais.')"><span>⭐</span>Benefícios</button>
+      <button class="nav-item" onclick="notify('Depósitos estão desativados: este site usa apenas créditos fictícios.')"><span>▣</span>Depósito</button>
+      <button class="nav-item" onclick="notify('Perfil de demonstração — não há conta real.')"><span>👤</span>Perfil</button>
+    </div>
+  </nav>
+
+  <div class="modal-backdrop" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-top"><div><h2 id="modalTitle">Jogo demo</h2><p>Defina sua aposta fictícia para esta rodada.</p></div><button class="close" id="closeModal" aria-label="Fechar">×</button></div>
+      <label class="field-label" for="stake">Valor da aposta demo</label>
+      <div class="stake-row"><b>R$</b><input id="stake" type="number" min="0.40" max="500" step="0.01" value="0.40" inputmode="decimal" aria-describedby="betLimits"></div>
+      <div class="limits" id="betLimits"><span>Mínimo: R$ 0,40</span><span>Máximo: R$ 500,00</span></div>
+      <div class="quick-bets" aria-label="Valores rápidos">
+        <button data-amount="0.40">R$ 0,40</button><button data-amount="1">R$ 1</button><button data-amount="10">R$ 10</button><button data-amount="500">R$ 500</button>
+      </div>
+      <button class="play-button" id="playButton">Jogar rodada demo</button>
+      <p class="result" id="result" aria-live="polite"></p>
+      <p style="margin-bottom:0;font-size:11px">Resultado aleatório apenas para demonstração. Créditos sem valor e sem possibilidade de saque.</p>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const MIN_BET = 0.40;
+      const MAX_BET = 500;
+      let demoBalance = 1000;
+      let selectedGame = '';
+      const modal = document.getElementById('gameModal');
+      const stakeInput = document.getElementById('stake');
+      const result = document.getElementById('result');
+      const balanceLabel = document.getElementById('balance');
+      const money = value => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+      const renderBalance = () => { balanceLabel.textContent = money(demoBalance); };
+
+      window.notify = message => {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        window.clearTimeout(window.notifyTimer);
+        window.notifyTimer = window.setTimeout(() => toast.classList.remove('show'), 2600);
+      };
+
+      document.querySelectorAll('.game').forEach(card => {
+        card.addEventListener('click', event => {
+          if (event.target.closest('.favorite')) return;
+          selectedGame = card.dataset.game;
+          document.getElementById('modalTitle').textContent = selectedGame;
+          result.textContent = '';
+          modal.classList.add('open');
+          stakeInput.focus();
+        });
+      });
+      document.querySelectorAll('.favorite').forEach(button => {
+        button.addEventListener('click', event => {
+          event.stopPropagation();
+          const active = button.classList.toggle('active');
+          button.textContent = active ? '♥' : '♡';
+          button.setAttribute('aria-pressed', String(active));
+        });
+      });
+      document.querySelectorAll('[data-amount]').forEach(button => {
+        button.addEventListener('click', () => { stakeInput.value = button.dataset.amount; });
+      });
+      document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', event => { if (event.target === modal) modal.classList.remove('open'); });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') modal.classList.remove('open'); });
+      document.getElementById('playButton').addEventListener('click', () => {
+        const amount = Number(stakeInput.value);
+        if (!Number.isFinite(amount) || amount < MIN_BET || amount > MAX_BET) {
+          result.textContent = 'Escolha um valor entre R$ 0,40 e R$ 500,00.';
+          return;
+        }
+        if (amount > demoBalance) {
+          result.textContent = 'Saldo demo insuficiente. Atualize a página para reiniciar os créditos.';
+          return;
+        }
+        demoBalance = Math.round((demoBalance - amount) * 100) / 100;
+        // Resultado fictício: em algumas rodadas devolve 1,5x a aposta, sempre em créditos de demonstração.
+        const won = Math.random() < 0.35;
+        const payout = won ? Math.round(amount * 1.5 * 100) / 100 : 0;
+        if (payout) demoBalance = Math.round((demoBalance + payout) * 100) / 100;
+        renderBalance();
+        result.textContent = won
+          ? `✨ Rodada demo: crédito fictício de ${money(payout)}!`
+          : `Rodada demo concluída — aposta fictícia de ${money(amount)} utilizada.`;
+      });
+    })();
+  </script>
+</body>
+</html>

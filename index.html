@@ -2,151 +2,92 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10251e">
-  <title>Clube dos Bichos — jogos de pontos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e8f4ff">
+  <title>Bichos da Sorte — jogos de demonstração</title>
   <style>
-    :root { color-scheme: dark; --bg:#102018; --panel:#1b3025; --green:#77e69a; --gold:#ffd166; --muted:#b8c9bd; }
-    * { box-sizing:border-box; }
-    body { margin:0; padding:20px; font-family:system-ui,Arial,sans-serif; color:#f6fff8; background:radial-gradient(ellipse at top,#234431,var(--bg) 65%); }
-    main { max-width:760px; margin:auto; }
-    header,.game { background:rgba(27,48,37,.96); border:1px solid #385440; border-radius:18px; padding:20px; margin-bottom:16px; box-shadow:0 12px 30px #0003; }
-    header { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    h1 { font-size:clamp(1.5rem,5vw,2.1rem); margin:0 0 5px; }
-    h2 { margin:0 0 8px; }
-    p { color:var(--muted); line-height:1.5; }
-    .balance { color:var(--gold); font-size:1.25rem; font-weight:800; white-space:nowrap; }
-    .notice { border-left:4px solid var(--gold); padding:10px 12px; background:#ffffff0b; border-radius:8px; font-size:.92rem; }
-    .animal { font-size:3.3rem; text-align:center; margin:4px 0; }
-    .meter { height:18px; background:#0d1912; border-radius:20px; overflow:hidden; border:1px solid #54705a; }
-    .meter-fill { width:0%; height:100%; background:linear-gradient(90deg,#67d78b,#ffd166); transition:width .25s ease; }
-    .meter-label { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin:8px 0; }
-    button { border:0; border-radius:10px; padding:12px 16px; font:inherit; font-weight:750; cursor:pointer; color:#102018; background:var(--green); }
-    button:hover { filter:brightness(1.08); }
-    button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
-    button:disabled { opacity:.55; cursor:not-allowed; }
-    .secondary { background:#d8e6db; }
-    .actions { display:flex; gap:8px; flex-wrap:wrap; }
-    .choices { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:14px 0; }
-    .choice { font-size:2rem; min-width:70px; }
-    .track { height:18px; background:#0d1912; border-radius:16px; position:relative; margin:20px 4px; }
-    .finish { position:absolute; right:8%; top:-13px; font-size:1.5rem; }
-    .racer { position:absolute; top:-14px; left:0; font-size:1.5rem; transition:left .25s ease; }
-    #status { min-height:28px; color:var(--gold); font-weight:700; }
-    footer { text-align:center; color:var(--muted); font-size:.85rem; padding:6px; }
-    @media (max-width:480px) { body { padding:12px; } header,.game { padding:16px; } }
+    :root{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20364a;background:#edf6ff;font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(180deg,#dceeff 0,#f1f8ff 300px,#eef6ff 100%);padding-bottom:90px}.app{max-width:980px;margin:auto}.topbar{height:76px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5;background:#e3f1ffed;backdrop-filter:blur(12px);border-bottom:1px solid #d5e7f7}.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:#147bd1;font-size:1.15rem}.brand-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#65c5ff,#2485e6);font-size:25px;box-shadow:0 5px 12px #2185d733}.balance{border:1px solid #66b9f1;border-radius:16px;padding:9px 13px;color:#126bb1;font-weight:800;white-space:nowrap;background:#f5fbff}.content{padding:10px 16px 25px}.hero{border-radius:20px;padding:18px 20px;margin:12px 0 20px;background:linear-gradient(110deg,#168ee3,#63c8f3);color:white;display:flex;align-items:center;justify-content:space-between;gap:12px;overflow:hidden;box-shadow:0 9px 22px #238bc52b}.hero h1{font-size:clamp(1.25rem,4vw,1.8rem);margin:0 0 5px}.hero p{margin:0;color:#eaf8ff;font-size:.92rem}.hero-animal{font-size:4rem;filter:drop-shadow(0 5px 4px #04538955)}.demo{margin:14px 0;padding:10px 12px;border-radius:10px;background:#fff8df;border:1px solid #f3dfa0;color:#735d1b;font-size:.82rem;line-height:1.45}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:23px 0 13px}.section-title{font-size:1.17rem;margin:0;color:#263f55}.section-note{font-size:.82rem;color:#688197}.categories{display:flex;gap:8px;overflow:auto;padding:2px 0 12px;scrollbar-width:none}.categories::-webkit-scrollbar{display:none}.chip{white-space:nowrap;border:0;border-radius:12px;padding:9px 13px;background:#dcecff;color:#35617f;font-weight:750;cursor:pointer}.chip.active{background:#228fe1;color:#fff}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.game-card{padding:0;border:0;position:relative;overflow:hidden;border-radius:17px;aspect-ratio:.75;background:#6245a0;color:white;text-align:left;cursor:pointer;box-shadow:0 5px 14px #235f8522;transition:transform .15s,box-shadow .15s}.game-card:hover{transform:translateY(-3px);box-shadow:0 9px 18px #235f8533}.game-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:12px;background:radial-gradient(circle at 50% 20%,#ffffff66,transparent 36%),linear-gradient(160deg,var(--c1),var(--c2))}.game-emoji{font-size:clamp(3.2rem,12vw,6.6rem);filter:drop-shadow(0 7px 4px #14233a55);line-height:1}.game-name{position:absolute;left:8px;right:8px;bottom:15px;text-align:center;font-size:clamp(.85rem,3vw,1.1rem);line-height:1.05;font-weight:1000;text-transform:uppercase;text-shadow:0 2px 5px #172339aa;letter-spacing:.02em}.heart{position:absolute;right:9px;top:9px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#20374c99;color:#fff;font-size:1.15rem;z-index:1}.heart.saved{color:#ff6383}.tag{position:absolute;left:8px;top:9px;font-size:.62rem;font-weight:900;background:#fff;color:#2475ad;border-radius:20px;padding:5px 7px}.bottom-nav{position:fixed;z-index:8;bottom:0;left:0;right:0;padding:8px max(12px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;gap:5px;background:#f4faffee;border-top:1px solid #d4e5f3;backdrop-filter:blur(14px)}.nav-btn{min-width:55px;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;color:#607b91;font-size:.71rem;cursor:pointer}.nav-btn span:first-child{font-size:1.45rem}.nav-btn.active{color:#1889db;font-weight:800}.overlay{position:fixed;inset:0;z-index:20;background:#102438aa;display:none;align-items:center;justify-content:center;padding:16px}.overlay.open{display:flex}.modal{width:min(440px,100%);border-radius:22px;background:#f5fbff;color:#20364a;padding:20px;box-shadow:0 20px 70px #001c3d66;text-align:center;position:relative}.close{position:absolute;right:14px;top:12px;border:0;border-radius:50%;width:36px;height:36px;background:#e1effa;font-size:1.3rem;cursor:pointer}.modal h2{margin:2px 40px 0}.modal-animal{font-size:4.5rem;margin:12px}.reels{background:linear-gradient(180deg,#173b56,#0d2539);border:4px solid #ffcf52;border-radius:16px;padding:15px 7px;color:#fff;display:flex;justify-content:center;gap:6px;font-size:clamp(2rem,10vw,3rem);box-shadow:inset 0 0 18px #0008}.modal-msg{min-height:25px;font-weight:800;color:#1479bd;margin:12px 0}.play{width:100%;background:linear-gradient(90deg,#ffbd38,#ffe27c);padding:14px;font-size:1rem}.modal-small{font-size:.82rem;color:#71869a}.hidden{display:none!important}
+    @media(min-width:700px){.content{padding:15px 25px 35px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.game-card{aspect-ratio:.82}.topbar{padding-inline:26px}}
+    @media(max-width:360px){.content{padding-inline:10px}.grid{gap:9px}.game-card{border-radius:13px}.game-name{font-size:.77rem}}
   </style>
 </head>
 <body>
-<main>
-  <header>
-    <div><h1>🌿 Clube dos Bichos</h1><div>Jogos rápidos e desafios divertidos</div></div>
-    <div class="balance">Pontos: <span id="saldo">0</span></div>
-  </header>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><div class="brand-icon" aria-hidden="true">🐾</div><span>BICHOS<span style="color:#f2a923">PLAY</span></span></div>
+      <div class="balance">🪙 <span id="saldo">1.000</span> pts</div>
+    </header>
+    <main class="content">
+      <section class="hero"><div><h1>Um mundo de diversão!</h1><p>Escolha seu bichinho e descubra os jogos.</p></div><div class="hero-animal" aria-hidden="true">🦫</div></section>
+      <div class="demo"><strong>Modo demonstração:</strong> pontos virtuais sem valor monetário. Não há depósitos, saques ou prêmios em dinheiro.</div>
+      <div class="section-head"><h2 class="section-title">🔥 Em destaque</h2><span class="section-note">Jogos da casa</span></div>
+      <div class="categories" aria-label="Categorias">
+        <button class="chip active" data-filter="all">Todos</button><button class="chip" data-filter="popular">🔥 Populares</button><button class="chip" data-filter="slots">🎰 Slots</button><button class="chip" data-filter="bonus">🎁 Bônus</button>
+      </div>
+      <section class="grid" id="games" aria-label="Catálogo de jogos"></section>
+      <div class="section-head"><h2 class="section-title">🐾 Conheça os mascotes</h2></div>
+      <p class="section-note">Cada jogo é uma brincadeira independente. Toque em um cartão para abrir a demonstração.</p>
+    </main>
+  </div>
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <button class="nav-btn active" data-view="Início"><span>🏠</span><span>Início</span></button>
+    <button class="nav-btn" data-view="Jogos"><span>🎮</span><span>Jogos</span></button>
+    <button class="nav-btn" data-view="Bônus"><span>🎁</span><span>Bônus</span></button>
+    <button class="nav-btn" data-view="Favoritos"><span>❤️</span><span>Favoritos</span></button>
+    <button class="nav-btn" data-view="Perfil"><span>👤</span><span>Perfil</span></button>
+  </nav>
 
-  <p class="notice"><strong>Protótipo de entretenimento:</strong> os pontos são fictícios e ficam somente neste navegador. Não há apostas, depósitos, saques ou prêmios em dinheiro.</p>
-  <p id="status" role="status" aria-live="polite"></p>
-
-  <section class="game" aria-labelledby="capy-title">
-    <h2 id="capy-title">🐹 A jornada da capivara</h2>
-    <p>Ajude a capivara a juntar energia. Quando a barra chegar ao limite, ela encontra um bônus de pontos e a jornada recomeça!</p>
-    <div class="animal" aria-hidden="true">🦫</div>
-    <div class="meter-label"><span>Energia da jornada</span><strong><span id="energia-texto">0</span>/100</strong></div>
-    <div class="meter" role="progressbar" aria-label="Energia da capivara" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="meter-fill" id="energia-barra"></div></div>
-    <div class="actions" style="margin-top:14px"><button id="capy-btn" onclick="avancarCapivara()">Ajudar a capivara +25</button></div>
-  </section>
-
-  <section class="game" aria-labelledby="coruja-title">
-    <h2 id="coruja-title">🦉 Desafio da coruja</h2>
-    <p>Teste sua atenção: encontre o símbolo indicado entre as opções. Cada acerto rende pontos fictícios.</p>
-    <p style="text-align:center;font-size:1.1rem">Encontre: <strong id="alvo">❔</strong></p>
-    <div class="choices" id="opcoes" aria-label="Opções do desafio"></div>
-    <button class="secondary" onclick="novoDesafioCoruja()">Novo desafio</button>
-  </section>
-
-  <section class="game" aria-labelledby="tartaruga-title">
-    <h2 id="tartaruga-title">🐢 Corrida da tartaruga</h2>
-    <p>Toque no botão para avançar. Ao cruzar a linha de chegada, você ganha um bônus de participação.</p>
-    <div class="track" aria-label="Pista da corrida"><span class="racer" id="tartaruga">🐢</span><span class="finish" aria-hidden="true">🏁</span></div>
-    <div class="meter-label"><span>Progresso</span><strong id="corrida-texto">0%</strong></div>
-    <div class="actions"><button id="corrida-btn" onclick="avancarTartaruga()">Avançar tartaruga</button><button class="secondary" onclick="reiniciarCorrida()">Recomeçar corrida</button></div>
-  </section>
-
-  <footer>Clube dos Bichos • demonstração com pontos virtuais</footer>
-</main>
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <section class="modal">
+      <button class="close" onclick="fecharJogo()" aria-label="Fechar">×</button>
+      <div class="modal-animal" id="modal-animal">🐾</div>
+      <h2 id="modal-title">Jogo</h2>
+      <p class="modal-small">Giro demonstrativo grátis • somente pontos virtuais</p>
+      <div class="reels" id="reels" aria-live="polite"><span>🍀</span><span>⭐</span><span>🐾</span></div>
+      <div class="modal-msg" id="modal-msg">Pronto para jogar?</div>
+      <button class="play" id="play-btn" onclick="jogar()">Jogar grátis</button>
+      <p class="modal-small">Combinações iguais podem render um bônus virtual aleatório. Sem custo de pontos.</p>
+    </section>
+  </div>
 <script>
-  const CHAVE = 'clube_bichos_demo_v1';
-  const estadoInicial = { pontos: 1000, energia: 0, corrida: 0 };
-  let estado;
-  try {
-    const salvo = JSON.parse(localStorage.getItem(CHAVE) || 'null');
-    estado = {
-      pontos: Number.isFinite(salvo?.pontos) && salvo.pontos >= 0 ? salvo.pontos : estadoInicial.pontos,
-      energia: Number.isFinite(salvo?.energia) ? Math.min(99, Math.max(0, salvo.energia)) : 0,
-      corrida: Number.isFinite(salvo?.corrida) ? Math.min(100, Math.max(0, salvo.corrida)) : 0
-    };
-  } catch { estado = { ...estadoInicial }; }
-
-  function salvar() {
-    try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch { /* O jogo continua funcionando sem armazenamento. */ }
-    atualizarTela();
+  const gamesData = [
+    {id:'capivara',name:'Jornada da Capivara',animal:'🦫',colors:['#48b9b1','#226e73'],category:['popular','bonus'],symbols:['🥥','🍃','💧','🌴','🪷']},
+    {id:'tigre',name:'Tigre Dourado',animal:'🐯',colors:['#ffbd50','#ed6c20'],category:['popular','slots'],symbols:['🧡','⭐','🐯','💎','🍊']},
+    {id:'coelho',name:'Coelho Lunar',animal:'🐰',colors:['#f8a6ce','#9053c7'],category:['slots'],symbols:['🥕','🌙','🐰','⭐','🌸']},
+    {id:'raposa',name:'Raposa das Flores',animal:'🦊',colors:['#f58e69','#ad3f6c'],category:['popular'],symbols:['🌺','🍓','🦊','🍄','🌼']},
+    {id:'tartaruga',name:'Corrida da Tartaruga',animal:'🐢',colors:['#88d681','#23876b'],category:['bonus'],symbols:['🐢','🌿','🐚','🌊','🍀']},
+    {id:'coruja',name:'Tesouro da Coruja',animal:'🦉',colors:['#81b5ec','#5550a5'],category:['slots','bonus'],symbols:['📚','🌙','🦉','💫','🔮']},
+    {id:'panda',name:'Panda Picnic',animal:'🐼',colors:['#a8dcf4','#4e86c8'],category:['popular','slots'],symbols:['🎋','🍉','🐼','🎍','🍡']},
+    {id:'sapo',name:'Sapo Saltitante',animal:'🐸',colors:['#91dc69','#378e56'],category:['slots'],symbols:['🪷','🐸','🪰','🍀','💧']},
+    {id:'macaco',name:'Macaco da Mata',animal:'🐵',colors:['#c68bfa','#613ead'],category:['bonus'],symbols:['🍌','🌴','🐵','🥥','⭐']}
+  ];
+  const STORE='bichosplay_demo';
+  let pontos=1000, favoritos=[]; let atual=null, girando=false, filtro='all';
+  try { const s=JSON.parse(localStorage.getItem(STORE)||'null'); if(Number.isFinite(s?.pontos)&&s.pontos>=0)pontos=s.pontos; if(Array.isArray(s?.favoritos))favoritos=s.favoritos.filter(id=>gamesData.some(g=>g.id===id)); } catch {}
+  const $=id=>document.getElementById(id);
+  function persistir(){try{localStorage.setItem(STORE,JSON.stringify({pontos,favoritos}))}catch{} $('saldo').textContent=pontos.toLocaleString('pt-BR')}
+  function desenhar(){
+    const area=$('games'); area.replaceChildren();
+    gamesData.filter(g=> filtro==='all'||(filtro==='favorites'?favoritos.includes(g.id):g.category.includes(filtro))).forEach(g=>{
+      const card=document.createElement('button'); card.className='game-card'; card.setAttribute('aria-label',`Abrir ${g.name}`);
+      const art=document.createElement('span'); art.className='game-art'; art.style.setProperty('--c1',g.colors[0]); art.style.setProperty('--c2',g.colors[1]);
+      const emoji=document.createElement('span'); emoji.className='game-emoji'; emoji.textContent=g.animal;
+      const name=document.createElement('span'); name.className='game-name'; name.textContent=g.name;
+      art.append(emoji,name); const heart=document.createElement('span'); heart.className='heart'+(favoritos.includes(g.id)?' saved':''); heart.textContent=favoritos.includes(g.id)?'♥':'♡'; heart.setAttribute('role','button'); heart.setAttribute('aria-label',favoritos.includes(g.id)?'Remover dos favoritos':'Adicionar aos favoritos');
+      heart.addEventListener('click',e=>{e.stopPropagation();alternarFavorito(g.id)}); card.append(art,heart);
+      if(g.category.includes('bonus')){const tag=document.createElement('span');tag.className='tag';tag.textContent='BÔNUS';card.append(tag)}
+      card.addEventListener('click',()=>abrirJogo(g)); area.append(card);
+    });
+    if(!area.children.length){const empty=document.createElement('p');empty.textContent='Nenhum jogo favorito ainda. Toque no coração de um jogo para salvá-lo.';area.append(empty)}
   }
-  function atualizarTela() {
-    document.getElementById('saldo').textContent = estado.pontos.toLocaleString('pt-BR');
-    document.getElementById('energia-texto').textContent = estado.energia;
-    document.getElementById('energia-barra').style.width = estado.energia + '%';
-    document.querySelector('.meter[role="progressbar"]').setAttribute('aria-valuenow', estado.energia);
-    document.getElementById('corrida-texto').textContent = estado.corrida + '%';
-    document.getElementById('tartaruga').style.left = `calc(${Math.min(90, estado.corrida * .9)}% - 8px)`;
-    document.getElementById('corrida-btn').disabled = estado.corrida >= 100;
-  }
-  function avisar(texto) { document.getElementById('status').textContent = texto; }
-  function avancarCapivara() {
-    estado.energia += 25;
-    if (estado.energia >= 100) {
-      estado.energia = 0;
-      estado.pontos += 100;
-      avisar('A capivara chegou ao limite e encontrou um bônus de 100 pontos! A jornada recomeçou.');
-    } else avisar(`Boa! A energia da capivara está em ${estado.energia}%.`);
-    salvar();
-  }
-
-  const simbolos = ['🍓', '🌼', '🍀', '🐟', '⭐'];
-  let alvoCoruja = '';
-  function novoDesafioCoruja() {
-    alvoCoruja = simbolos[Math.floor(Math.random() * simbolos.length)];
-    document.getElementById('alvo').textContent = alvoCoruja;
-    const outras = simbolos.filter(item => item !== alvoCoruja).sort(() => Math.random() - .5).slice(0, 2);
-    const opcoes = [alvoCoruja, ...outras].sort(() => Math.random() - .5);
-    const area = document.getElementById('opcoes');
-    area.replaceChildren(...opcoes.map(simbolo => {
-      const botao = document.createElement('button');
-      botao.className = 'choice'; botao.type = 'button'; botao.textContent = simbolo;
-      botao.setAttribute('aria-label', `Escolher ${simbolo}`);
-      botao.addEventListener('click', () => {
-        if (!alvoCoruja) return;
-        if (simbolo === alvoCoruja) { estado.pontos += 25; avisar('Acertou! Você ganhou 25 pontos fictícios.'); }
-        else avisar('Quase! Inicie um novo desafio e tente outra vez.');
-        alvoCoruja = '';
-        document.getElementById('alvo').textContent = '❔';
-        salvar();
-      });
-      return botao;
-    }));
-    avisar('Atenção, jogador: encontre o símbolo certo!');
-  }
-
-  function avancarTartaruga() {
-    if (estado.corrida >= 100) return;
-    estado.corrida = Math.min(100, estado.corrida + 20);
-    if (estado.corrida === 100) { estado.pontos += 50; avisar('A tartaruga cruzou a chegada! Bônus de 50 pontos fictícios.'); }
-    else avisar(`A tartaruga avançou: ${estado.corrida}%.`);
-    salvar();
-  }
-  function reiniciarCorrida() { estado.corrida = 0; avisar('A corrida começou de novo. Boa sorte!'); salvar(); }
-
-  atualizarTela();
-  novoDesafioCoruja();
+  function alternarFavorito(id){favoritos=favoritos.includes(id)?favoritos.filter(x=>x!==id):[...favoritos,id];persistir();desenhar()}
+  function abrirJogo(g){atual=g;$('modal-title').textContent=g.name;$('modal-animal').textContent=g.animal;$('modal-msg').textContent='Pronto para jogar?';$('play-btn').disabled=false;$('overlay').classList.add('open');$('play-btn').focus()}
+  function fecharJogo(){$('overlay').classList.remove('open');atual=null}
+  function jogar(){if(!atual||girando)return;girando=true;$('play-btn').disabled=true;$('modal-msg').textContent='Girando…';let count=0;const timer=setInterval(()=>{const spans=[...$('reels').children];spans.forEach(s=>s.textContent=atual.symbols[Math.floor(Math.random()*atual.symbols.length)]);if(++count>=10){clearInterval(timer);const symbols=Array.from({length:3},()=>atual.symbols[Math.floor(Math.random()*atual.symbols.length)]);[...$('reels').children].forEach((s,i)=>s.textContent=symbols[i]);if(symbols.every(s=>s===symbols[0])){const bonus=100;pontos+=bonus;$('modal-msg').textContent=`Trinca! Você ganhou ${bonus} pontos virtuais!`}else if(symbols[0]===symbols[1]||symbols[1]===symbols[2]||symbols[0]===symbols[2]){const bonus=20;pontos+=bonus;$('modal-msg').textContent=`Boa combinação! +${bonus} pontos virtuais.`}else{$('modal-msg').textContent='Boa tentativa! Faça outro giro grátis.'}persistir();girando=false;$('play-btn').disabled=false}},85)}
+  document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');filtro=b.dataset.filter;desenhar()}));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');const view=b.dataset.view;if(view==='Favoritos'){filtro='favorites';document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'))}else if(view==='Bônus'){filtro='bonus';document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x.dataset.filter==='bonus'))}else{filtro='all';document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'))}desenhar();if(view==='Perfil')alert('Perfil de demonstração: não há conta nem dados pessoais neste protótipo.')}));
+  $('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))fecharJogo()});document.addEventListener('keydown',e=>{if(e.key==='Escape')fecharJogo()});
+  persistir();desenhar();
 </script>
 </body>
 </html>
